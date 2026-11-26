@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>VKShopsBot · вход завершён</title>
+<style>body{font:16px system-ui,sans-serif;max-width:680px;margin:10vh auto;padding:24px;color:#172235}input{width:100%;padding:12px;font:14px monospace;box-sizing:border-box}button{padding:12px 20px;margin-top:12px}p{line-height:1.5}</style>
+<h1>Авторизация VK ID</h1>
+<p id="message">Ожидаем ответ VK ID.</p>
+<label for="code">Одноразовый код</label>
+<input id="code" readonly autocomplete="off">
+<button id="copy" type="button">Скопировать код</button>
+<p>Передавайте код только вашему локальному процессу VKShopsBot. Страница не отправляет его на сервер и не хранит его.</p>
+<script>
+const params=new URLSearchParams(location.search);
+const code=params.get('code')||'';
+const error=params.get('error');
+document.getElementById('code').value=code;
+document.getElementById('message').textContent=error?`VK ID вернул ошибку: ${error}`:code?'Скопируйте код и завершите настройку в VKShopsBot.':'Код в адресе страницы не найден.';
+history.replaceState(null,'',location.pathname);
+document.getElementById('copy').onclick=async()=>{if(code)await navigator.clipboard.writeText(code)};
+</script>
+</html>
